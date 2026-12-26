@@ -18,8 +18,7 @@ class CheckCommandTest extends TestCase
      | -----------------------------------------------------------------
      */
 
-    /** @test */
-    public function it_can_check(): void
+    public function test_it_can_check(): void
     {
         $this->artisan('laravel-log-viewer:check')
              ->assertExitCode(0);

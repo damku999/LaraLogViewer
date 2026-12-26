@@ -45,13 +45,12 @@ class LaraLogViewerServiceProviderTest extends TestCase
      | -----------------------------------------------------------------
      */
 
-    /** @test */
-    public function it_can_be_instantiated(): void
+    public function test_it_can_be_instantiated(): void
     {
         $expectations = [
             \Illuminate\Support\ServiceProvider::class,
-            \Arcanedev\Support\Providers\ServiceProvider::class,
-            \Arcanedev\Support\Providers\PackageServiceProvider::class,
+            \Webmonks\Support\Providers\ServiceProvider::class,
+            \Webmonks\Support\Providers\PackageServiceProvider::class,
             LaraLogViewerServiceProvider::class,
         ];
 
@@ -60,8 +59,7 @@ class LaraLogViewerServiceProviderTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_provides(): void
+    public function test_it_can_provides(): void
     {
         $expected = [];
 

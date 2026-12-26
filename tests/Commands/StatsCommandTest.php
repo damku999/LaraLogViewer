@@ -18,8 +18,7 @@ class StatsCommandTest extends TestCase
      | -----------------------------------------------------------------
      */
 
-    /** @test */
-    public function it_can_display_stats(): void
+    public function test_it_can_display_stats(): void
     {
         $this->artisan('laravel-log-viewer:stats')
              ->assertExitCode(0);

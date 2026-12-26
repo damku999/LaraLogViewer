@@ -18,10 +18,10 @@
         "psr/log": "^1.0|^2.0|^3.0"
     },
     "require-dev": {
-        "laravel/framework": "^8.19",
+        "laravel/framework": "^8.0|^9.0|^10.0|^11.0|^12.0|^13.0",
         "mockery/mockery": "^1.4.2",
-        "orchestra/testbench-core": "^6.4",
-        "phpunit/phpunit": "^9.3.3"
+        "orchestra/testbench": "^6.4|^7.0|^8.0|^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^9.3.3|^10.0|^11.0|^12.0"
     },
     "autoload": {
         "psr-4": {

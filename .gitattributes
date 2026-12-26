@@ -2,6 +2,7 @@
 
 /.github            export-ignore
 /_docs              export-ignore
+/docs               export-ignore
 /_screenshots       export-ignore
 /build              export-ignore
 /tests              export-ignore

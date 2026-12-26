@@ -32,7 +32,7 @@ class LogStylerTest extends TestCase
     {
         parent::setUp();
 
-        $this->styler = $this->app->make(Webmonks\LaraLogViewer\Contracts\Utilities\LogStyler::class);
+        $this->styler = $this->app->make(\Webmonks\LaraLogViewer\Contracts\Utilities\LogStyler::class);
     }
 
     protected function tearDown(): void
@@ -47,14 +47,12 @@ class LogStylerTest extends TestCase
      | -----------------------------------------------------------------
      */
 
-    /** @test */
-    public function it_can_ben_instantiated(): void
+    public function test_it_can_ben_instantiated(): void
     {
         static::assertInstanceOf(LogStyler::class, $this->styler);
     }
 
-    /** @test */
-    public function it_can_get_icon(): void
+    public function test_it_can_get_icon(): void
     {
         foreach (self::$logLevels as $level) {
             static::assertMatchesRegExp(
@@ -64,8 +62,7 @@ class LogStylerTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_get_default_when_icon_not_found(): void
+    public function test_it_can_get_default_when_icon_not_found(): void
     {
         $icon = $this->styler->icon('danger', $default = 'fa fa-fw fa-danger');
 
@@ -73,16 +70,14 @@ class LogStylerTest extends TestCase
         static::assertSame('<i class="'.$default.'"></i>', $icon->toHtml());
     }
 
-    /** @test */
-    public function it_can_get_color(): void
+    public function test_it_can_get_color(): void
     {
         foreach (self::$logLevels as $level) {
             static::assertHexColor($this->styler->color($level));
         }
     }
 
-    /** @test */
-    public function it_can_get_default_when_color_not_found(): void
+    public function test_it_can_get_default_when_color_not_found(): void
     {
         $color = $this->styler->color('danger', $default = '#BADA55');
 
@@ -90,8 +85,7 @@ class LogStylerTest extends TestCase
         static::assertSame($default, $color);
     }
 
-    /** @test */
-    public function it_can_use_helper_to_get_icon(): void
+    public function test_it_can_use_helper_to_get_icon(): void
     {
         foreach (self::$logLevels as $level) {
             static::assertMatchesRegExp(
@@ -101,16 +95,14 @@ class LogStylerTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_use_helper_get_color(): void
+    public function test_it_can_use_helper_get_color(): void
     {
         foreach (self::$logLevels as $level) {
             static::assertHexColor(log_styler()->color($level));
         }
     }
 
-    /** @test */
-    public function it_can_get_string_to_highlight(): void
+    public function test_it_can_get_string_to_highlight(): void
     {
         $expected = [
             '^#\d+',

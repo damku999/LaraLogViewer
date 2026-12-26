@@ -54,7 +54,7 @@ class DeferredServicesProviderTest extends TestCase
         $expectations = [
             \Illuminate\Support\ServiceProvider::class,
             \Illuminate\Contracts\Support\DeferrableProvider::class,
-            \Arcanedev\Support\Providers\ServiceProvider::class,
+            \Webmonks\Support\Providers\ServiceProvider::class,
             DeferredServicesProvider::class,
         ];
 
@@ -63,11 +63,10 @@ class DeferredServicesProviderTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_provides(): void
+    public function test_it_can_provides(): void
     {
         $expected = [
-            Contracts\LogViewer::class,
+            Contracts\LaraLogViewer::class,
             Contracts\Utilities\LogLevels::class,
             Contracts\Utilities\LogStyler::class,
             Contracts\Utilities\LogMenu::class,

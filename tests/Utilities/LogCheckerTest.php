@@ -31,7 +31,7 @@ class LogCheckerTest extends TestCase
     {
         parent::setUp();
 
-        $this->checker = $this->app->make(Webmonks\LaraLogViewer\Contracts\Utilities\LogChecker::class);
+        $this->checker = $this->app->make(\Webmonks\LaraLogViewer\Contracts\Utilities\LogChecker::class);
     }
 
     protected function tearDown(): void
@@ -46,21 +46,18 @@ class LogCheckerTest extends TestCase
      | -----------------------------------------------------------------
      */
 
-    /** @test */
-    public function it_can_be_instantiated(): void
+    public function test_it_can_be_instantiated(): void
     {
         static::assertInstanceOf(LogChecker::class, $this->checker);
     }
 
-    /** @test */
-    public function it_must_fails(): void
+    public function test_it_must_fails(): void
     {
         static::assertFalse($this->checker->passes());
         static::assertTrue($this->checker->fails());
     }
 
-    /** @test */
-    public function it_can_get_messages(): void
+    public function test_it_can_get_messages(): void
     {
         $messages = $this->checker->messages();
 
@@ -71,8 +68,7 @@ class LogCheckerTest extends TestCase
         static::assertArrayHasKey('laravel.log', $messages['files']);
     }
 
-    /** @test */
-    public function it_can_get_requirements(): void
+    public function test_it_can_get_requirements(): void
     {
         $requirements = $this->checker->requirements();
 
@@ -82,8 +78,7 @@ class LogCheckerTest extends TestCase
         static::assertEquals($requirements['header'], 'Application requirements fulfilled.');
     }
 
-    /** @test */
-    public function it_must_fail_the_requirements_on_handler(): void
+    public function test_it_must_fail_the_requirements_on_handler(): void
     {
         config()->set('logging.default', 'stack');
 

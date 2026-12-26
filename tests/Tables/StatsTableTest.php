@@ -53,14 +53,12 @@ class StatsTableTest extends TestCase
      | -----------------------------------------------------------------
      */
 
-    /** @test */
-    public function it_can_be_instantiated(): void
+    public function test_it_can_be_instantiated(): void
     {
         static::assertInstanceOf(StatsTable::class, $this->table);
     }
 
-    /** @test */
-    public function it_can_make_instance(): void
+    public function test_it_can_make_instance(): void
     {
         $this->table = StatsTable::make(
             $this->getLogViewerInstance()->stats(),
@@ -70,26 +68,22 @@ class StatsTableTest extends TestCase
         static::assertTable($this->table);
     }
 
-    /** @test */
-    public function it_can_get_header(): void
+    public function test_it_can_get_header(): void
     {
         static::assertTableHeader($this->table);
     }
 
-    /** @test */
-    public function it_can_get_rows(): void
+    public function test_it_can_get_rows(): void
     {
         static::assertTableRows($this->table);
     }
 
-    /** @test */
-    public function it_can_get_footer(): void
+    public function test_it_can_get_footer(): void
     {
         static::assertTableFooter($this->table);
     }
 
-    /** @test */
-    public function it_can_get_raw_data(): void
+    public function test_it_can_get_raw_data(): void
     {
         static::assertEquals(
             $this->rawData,
@@ -97,36 +91,32 @@ class StatsTableTest extends TestCase
         );
     }
 
-    /** @test */
-    public function it_can_get_totals(): void
+    public function test_it_can_get_totals(): void
     {
         $totals = $this->table->totals();
 
         static::assertInstanceOf(\Illuminate\Support\Collection::class, $totals);
     }
 
-    /** @test */
-    public function it_can_get_json_data_for_chart(): void
+    public function test_it_can_get_json_data_for_chart(): void
     {
         $json = $this->table->totalsJson();
 
         static::assertJson($json);
     }
 
-    /** @test */
-    public function it_can_get_stats_table_via_log_viewer(): void
+    public function test_it_can_get_stats_table_via_log_viewer(): void
     {
-        /** @var  Webmonks\LaraLogViewer\Contracts\LogViewer  $logViewer */
-        $logViewer = $this->app->make(Webmonks\LaraLogViewer\Contracts\LogViewer::class);
+        /** @var  Webmonks\LaraLogViewer\Contracts\LaraLogViewer  $logViewer */
+        $logViewer = $this->app->make(\Webmonks\LaraLogViewer\Contracts\LaraLogViewer::class);
 
         static::assertTable($logViewer->statsTable());
     }
 
-    /** @test */
-    public function it_can_get_stats_table_via_log_factory(): void
+    public function test_it_can_get_stats_table_via_log_factory(): void
     {
         /** @var  Webmonks\LaraLogViewer\Contracts\Utilities\Factory  $logFactory */
-        $logFactory = $this->app->make(Webmonks\LaraLogViewer\Contracts\Utilities\Factory::class);
+        $logFactory = $this->app->make(\Webmonks\LaraLogViewer\Contracts\Utilities\Factory::class);
 
         static::assertTable($logFactory->statsTable());
     }
@@ -210,11 +200,11 @@ class StatsTableTest extends TestCase
     /**
      * Get the LogViewer instance.
      *
-     * @return Webmonks\LaraLogViewer\Contracts\LogViewer
+     * @return Webmonks\LaraLogViewer\Contracts\LaraLogViewer
      */
     protected function getLogViewerInstance()
     {
-        return $this->app->make(Webmonks\LaraLogViewer\Contracts\LogViewer::class);
+        return $this->app->make(\Webmonks\LaraLogViewer\Contracts\LaraLogViewer::class);
     }
 
     /**
@@ -224,6 +214,6 @@ class StatsTableTest extends TestCase
      */
     protected function getLogLevelsInstance()
     {
-        return $this->app->make(Webmonks\LaraLogViewer\Contracts\Utilities\LogLevels::class);
+        return $this->app->make(\Webmonks\LaraLogViewer\Contracts\Utilities\LogLevels::class);
     }
 }

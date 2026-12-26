@@ -31,7 +31,7 @@ class LogMenuTest extends TestCase
     {
         parent::setUp();
 
-        $this->menu = $this->app->make(Webmonks\LaraLogViewer\Contracts\Utilities\LogMenu::class);
+        $this->menu = $this->app->make(\Webmonks\LaraLogViewer\Contracts\Utilities\LogMenu::class);
     }
 
     protected function tearDown(): void
@@ -46,14 +46,12 @@ class LogMenuTest extends TestCase
      | -----------------------------------------------------------------
      */
 
-    /** @test */
-    public function it_can_be_instantiated(): void
+    public function test_it_can_be_instantiated(): void
     {
         static::assertInstanceOf(LogMenu::class, $this->menu);
     }
 
-    /** @test */
-    public function it_can_make_menu_with_helper(): void
+    public function test_it_can_make_menu_with_helper(): void
     {
         $log = $this->getLog('2015-01-01');
 

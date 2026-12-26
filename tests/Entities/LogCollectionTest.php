@@ -47,14 +47,12 @@ class LogCollectionTest extends TestCase
      | -----------------------------------------------------------------
      */
 
-    /** @test */
-    public function it_can_be_instantiated(): void
+    public function test_it_can_be_instantiated(): void
     {
         static::assertInstanceOf(LogCollection::class, $this->logs);
     }
 
-    /** @test */
-    public function it_can_get_all_logs(): void
+    public function test_it_can_get_all_logs(): void
     {
         static::assertCount(2,   $this->logs);
         static::assertSame(2,  $this->logs->count());
@@ -68,8 +66,7 @@ class LogCollectionTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_get_a_log_by_date(): void
+    public function test_it_can_get_a_log_by_date(): void
     {
         $log = $this->logs->get($date = '2015-01-01');
 
@@ -78,8 +75,7 @@ class LogCollectionTest extends TestCase
         static::assertSame(8, $log->entries()->count());
     }
 
-    /** @test */
-    public function it_can_get_the_log_entries_by_date(): void
+    public function test_it_can_get_the_log_entries_by_date(): void
     {
         $entries = $this->logs->entries($date = '2015-01-01');
 
@@ -88,8 +84,7 @@ class LogCollectionTest extends TestCase
         static::assertSame(8, $entries->count());
     }
 
-    /** @test */
-    public function it_can_get_the_log_entries_by_date_and_level(): void
+    public function test_it_can_get_the_log_entries_by_date_and_level(): void
     {
         $date = '2015-01-01';
 
@@ -108,16 +103,14 @@ class LogCollectionTest extends TestCase
         static::assertSame(8, $entries->count());
     }
 
-    /** @test */
-    public function it_can_get_logs_dates(): void
+    public function test_it_can_get_logs_dates(): void
     {
         foreach ($this->getDates() as $date) {
             static::assertContains($date, $this->logs->dates());
         }
     }
 
-    /** @test */
-    public function it_can_get_logs_stats(): void
+    public function test_it_can_get_logs_stats(): void
     {
         $stats = $this->logs->stats();
 
@@ -135,8 +128,7 @@ class LogCollectionTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_get_log_tree(): void
+    public function test_it_can_get_log_tree(): void
     {
         $tree = $this->logs->tree();
 
@@ -152,8 +144,7 @@ class LogCollectionTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_get_log_menu(): void
+    public function test_it_can_get_log_menu(): void
     {
         foreach(self::$locales as $locale) {
             $this->app->setLocale($locale);
@@ -171,8 +162,7 @@ class LogCollectionTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_must_throw_a_log_not_found_on_get_method(): void
+    public function test_it_must_throw_a_log_not_found_on_get_method(): void
     {
         $this->expectException(LogNotFoundException::class);
         $this->expectExceptionMessage('Log not found in this date [2222-01-01]');
@@ -180,8 +170,7 @@ class LogCollectionTest extends TestCase
         $this->logs->get('2222-01-01');
     }
 
-    /** @test */
-    public function it_must_throw_a_log_not_found_on_log_method(): void
+    public function test_it_must_throw_a_log_not_found_on_log_method(): void
     {
         $this->expectException(LogNotFoundException::class);
         $this->expectExceptionMessage('Log not found in this date [2222-01-01]');

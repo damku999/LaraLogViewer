@@ -33,7 +33,7 @@ class ClearCommandTest extends TestCase
     {
         parent::setUp();
 
-        $this->logViewer = $this->app->make(Webmonks\LaraLogViewer\Contracts\LogViewer::class);
+        $this->logViewer = $this->app->make(\Webmonks\LaraLogViewer\Contracts\LaraLogViewer::class);
         $this->path      = storage_path('logs-to-clear');
 
         $this->setupForTests();
@@ -53,8 +53,7 @@ class ClearCommandTest extends TestCase
     | -----------------------------------------------------------------
     */
 
-    /** @test */
-    public function it_can_delete_all_log_files(): void
+    public function test_it_can_delete_all_log_files(): void
     {
         static::createDummyLog(date('Y-m-d'), 'logs-to-clear');
 

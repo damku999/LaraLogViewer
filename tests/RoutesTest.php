@@ -16,8 +16,7 @@ class RoutesTest extends TestCase
      | -----------------------------------------------------------------
      */
 
-    /** @test */
-    public function it_can_see_dashboard_page(): void
+    public function test_it_can_see_dashboard_page(): void
     {
         $response = $this->get(route('laravel-log-viewer::dashboard'));
         $response->assertSuccessful();
@@ -28,8 +27,7 @@ class RoutesTest extends TestCase
         );
     }
 
-    /** @test */
-    public function it_can_see_logs_page(): void
+    public function test_it_can_see_logs_page(): void
     {
         $response = $this->get(route('laravel-log-viewer::logs.list'));
         $response->assertSuccessful();
@@ -41,8 +39,7 @@ class RoutesTest extends TestCase
         // TODO: Add more assertion => list all logs
     }
 
-    /** @test */
-    public function it_can_show_a_log_page(): void
+    public function test_it_can_show_a_log_page(): void
     {
         $date = '2015-01-01';
 
@@ -56,8 +53,7 @@ class RoutesTest extends TestCase
         // TODO: Add more assertion => list all log entries
     }
 
-    /** @test */
-    public function it_can_see_a_filtered_log_entries_page(): void
+    public function test_it_can_see_a_filtered_log_entries_page(): void
     {
         $date     = '2015-01-01';
         $level    = 'error';
@@ -72,8 +68,7 @@ class RoutesTest extends TestCase
         // TODO: Add more assertion => log entries is filtered by a level
     }
 
-    /** @test */
-    public function it_can_search_if_log_entries_contains_same_header_page(): void
+    public function test_it_can_search_if_log_entries_contains_same_header_page(): void
     {
         $date     = '2015-01-01';
         $level    = 'all';
@@ -93,8 +88,7 @@ class RoutesTest extends TestCase
         static::assertCount(1, $entries);
     }
 
-    /** @test */
-    public function it_can_search_using_shuffled_query(): void
+    public function test_it_can_search_using_shuffled_query(): void
     {
         $date     = '2015-01-01';
         $level    = 'all';
@@ -116,8 +110,7 @@ class RoutesTest extends TestCase
         static::assertCount(1, $entries);
     }
 
-    /** @test */
-    public function it_can_search_using_case_insensitive_query(): void
+    public function test_it_can_search_using_case_insensitive_query(): void
     {
         $date     = '2015-01-01';
         $level    = 'all';
@@ -139,8 +132,7 @@ class RoutesTest extends TestCase
         static::assertCount(1, $entries);
     }
 
-    /** @test */
-    public function it_can_still_search_if_extra_spacing_is_in_query(): void
+    public function test_it_can_still_search_if_extra_spacing_is_in_query(): void
     {
         $date     = '2015-01-01';
         $level    = 'all';
@@ -162,8 +154,7 @@ class RoutesTest extends TestCase
         static::assertCount(1, $entries);
     }
 
-    /** @test */
-    public function it_must_redirect_if_search_query_is_not_available(): void
+    public function test_it_must_redirect_if_search_query_is_not_available(): void
     {
         $date  = '2015-01-01';
         $level = 'notice';
@@ -172,8 +163,7 @@ class RoutesTest extends TestCase
              ->assertRedirect(route('laravel-log-viewer::logs.show', [$date]));
     }
 
-    /** @test */
-    public function it_must_redirect_on_all_level(): void
+    public function test_it_must_redirect_on_all_level(): void
     {
         $date     = '2015-01-01';
         $level    = 'all';
@@ -185,8 +175,7 @@ class RoutesTest extends TestCase
         // TODO: Add more assertion to check the redirect url
     }
 
-    /** @test */
-    public function it_can_download_a_log_page(): void
+    public function test_it_can_download_a_log_page(): void
     {
         $date = '2015-01-01';
 
@@ -202,8 +191,7 @@ class RoutesTest extends TestCase
         static::assertEquals("laravel-$date.log", $base->getFile()->getFilename());
     }
 
-    /** @test */
-    public function it_can_delete_a_log(): void
+    public function test_it_can_delete_a_log(): void
     {
         static::createDummyLog(
             $date = date('Y-m-d')
@@ -213,8 +201,7 @@ class RoutesTest extends TestCase
         $response->assertExactJson(['result' => 'success']);
     }
 
-    /** @test */
-    public function it_must_throw_log_not_found_exception_on_show(): void
+    public function test_it_must_throw_log_not_found_exception_on_show(): void
     {
         $response = $this->get(route('laravel-log-viewer::logs.show', ['0000-00-00']));
 
@@ -227,17 +214,15 @@ class RoutesTest extends TestCase
         static::assertSame('Log not found in this date [0000-00-00]', $response->exception->getMessage());
     }
 
-    /** @test */
-    public function it_must_throw_log_not_found_exception_on_delete(): void
+    public function test_it_must_throw_log_not_found_exception_on_delete(): void
     {
         $response = $this->delete(route('laravel-log-viewer::logs.delete'), ['date' => '0000-00-00'], ['HTTP_X-Requested-With' => 'XMLHttpRequest']);
 
-        static::assertInstanceOf(Webmonks\LaraLogViewer\Exceptions\FilesystemException::class, $response->exception);
+        static::assertInstanceOf(\Webmonks\LaraLogViewer\Exceptions\FilesystemException::class, $response->exception);
         static::assertStringStartsWith('The log(s) could not be located at : ', $response->exception->getMessage());
     }
 
-    /** @test */
-    public function it_must_throw_method_not_allowed_on_delete(): void
+    public function test_it_must_throw_method_not_allowed_on_delete(): void
     {
         $response = $this->delete(route('laravel-log-viewer::logs.delete'));
         $response->assertStatus(405);

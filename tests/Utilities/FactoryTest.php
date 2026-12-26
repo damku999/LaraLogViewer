@@ -31,7 +31,7 @@ class FactoryTest extends TestCase
     {
         parent::setUp();
 
-        $this->logFactory = $this->app->make(Webmonks\LaraLogViewer\Contracts\Utilities\Factory::class);
+        $this->logFactory = $this->app->make(\Webmonks\LaraLogViewer\Contracts\Utilities\Factory::class);
     }
 
     protected function tearDown(): void
@@ -46,18 +46,16 @@ class FactoryTest extends TestCase
      | -----------------------------------------------------------------
      */
 
-    /** @test */
-    public function it_can_be_instantiated(): void
+    public function test_it_can_be_instantiated(): void
     {
         static::assertInstanceOf(Factory::class, $this->logFactory);
     }
 
-    /** @test */
-    public function it_can_get_filesystem_object(): void
+    public function test_it_can_get_filesystem_object(): void
     {
         $expectations = [
-            Webmonks\LaraLogViewer\Contracts\Utilities\Filesystem::class,
-            Webmonks\LaraLogViewer\Utilities\Filesystem::class,
+            \Webmonks\LaraLogViewer\Contracts\Utilities\Filesystem::class,
+            \Webmonks\LaraLogViewer\Utilities\Filesystem::class,
         ];
 
         foreach ($expectations as $expected) {
@@ -65,12 +63,11 @@ class FactoryTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_get_levels_object(): void
+    public function test_it_can_get_levels_object(): void
     {
         $expectations = [
-            Webmonks\LaraLogViewer\Contracts\Utilities\LogLevels::class,
-            Webmonks\LaraLogViewer\Utilities\LogLevels::class,
+            \Webmonks\LaraLogViewer\Contracts\Utilities\LogLevels::class,
+            \Webmonks\LaraLogViewer\Utilities\LogLevels::class,
         ];
 
         foreach ($expectations as $expected) {
@@ -78,8 +75,7 @@ class FactoryTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_get_log_entries(): void
+    public function test_it_can_get_log_entries(): void
     {
         $logEntries = $this->logFactory->entries($date = '2015-01-01');
 
@@ -88,8 +84,7 @@ class FactoryTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_get_dates(): void
+    public function test_it_can_get_dates(): void
     {
         $dates = $this->logFactory->dates();
 
@@ -97,18 +92,16 @@ class FactoryTest extends TestCase
         static::assertDates($dates);
     }
 
-    /** @test */
-    public function it_can_get_all_logs(): void
+    public function test_it_can_get_all_logs(): void
     {
         $logs = $this->logFactory->all();
 
-        static::assertInstanceOf(Webmonks\LaraLogViewer\Entities\LogCollection::class, $logs);
+        static::assertInstanceOf(\Webmonks\LaraLogViewer\Entities\LogCollection::class, $logs);
         static::assertCount(2, $logs);
         static::assertSame(2, $logs->count());
     }
 
-    /** @test */
-    public function it_can_paginate_all_logs(): void
+    public function test_it_can_paginate_all_logs(): void
     {
         $logs = $this->logFactory->paginate();
 
@@ -119,14 +112,12 @@ class FactoryTest extends TestCase
         static::assertSame(1,  $logs->currentPage());
     }
 
-    /** @test */
-    public function it_can_get_count(): void
+    public function test_it_can_get_count(): void
     {
         static::assertSame(2, $this->logFactory->count());
     }
 
-    /** @test */
-    public function it_can_can_set_custom_path(): void
+    public function test_it_can_can_set_custom_path(): void
     {
         $this->logFactory->setPath(storage_path('custom-path-logs'));
 
@@ -139,22 +130,19 @@ class FactoryTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_get_total(): void
+    public function test_it_can_get_total(): void
     {
         static::assertSame(16, $this->logFactory->total());
     }
 
-    /** @test */
-    public function it_can_get_total_by_level(): void
+    public function test_it_can_get_total_by_level(): void
     {
         foreach (self::$logLevels as $level) {
             static::assertSame(2, $this->logFactory->total($level));
         }
     }
 
-    /** @test */
-    public function it_can_get_tree(): void
+    public function test_it_can_get_tree(): void
     {
         $tree = $this->logFactory->tree();
 
@@ -165,8 +153,7 @@ class FactoryTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_get_translated_tree(): void
+    public function test_it_can_get_translated_tree(): void
     {
         $this->app->setLocale('fr');
 
@@ -198,8 +185,7 @@ class FactoryTest extends TestCase
         static::assertSame($expected, $tree = $this->logFactory->tree(true));
     }
 
-    /** @test */
-    public function it_can_get_menu(): void
+    public function test_it_can_get_menu(): void
     {
         $menu = $this->logFactory->menu();
 
@@ -210,8 +196,7 @@ class FactoryTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_get_untranslated_menu(): void
+    public function test_it_can_get_untranslated_menu(): void
     {
         $menu = $this->logFactory->menu(false);
 
@@ -222,22 +207,19 @@ class FactoryTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_check_is_not_empty(): void
+    public function test_it_can_check_is_not_empty(): void
     {
         static::assertFalse($this->logFactory->isEmpty());
     }
 
-    /** @test */
-    public function it_must_throw_a_filesystem_exception(): void
+    public function test_it_must_throw_a_filesystem_exception(): void
     {
-        $this->expectException(Webmonks\LaraLogViewer\Exceptions\LogNotFoundException::class);
+        $this->expectException(\Webmonks\LaraLogViewer\Exceptions\LogNotFoundException::class);
 
         $this->logFactory->get('2222-11-11'); // Future FTW
     }
 
-    /** @test */
-    public function it_can_set_and_get_pattern(): void
+    public function test_it_can_set_and_get_pattern(): void
     {
         $prefix    = 'laravel-';
         $date      = '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]';

@@ -46,16 +46,14 @@ class LogEntryCollectionTest extends TestCase
      | -----------------------------------------------------------------
      */
 
-    /** @test */
-    public function it_can_be_instantiated(): void
+    public function test_it_can_be_instantiated(): void
     {
         static::assertInstanceOf(LogEntryCollection::class, $this->entries);
         static::assertCount(0, $this->entries);
         static::assertSame(0, $this->entries->count());
     }
 
-    /** @test */
-    public function it_can_load_raw_entries(): void
+    public function test_it_can_load_raw_entries(): void
     {
         foreach ($this->getDates() as $date) {
             $entries = $this->getEntries($date);
@@ -66,8 +64,7 @@ class LogEntryCollectionTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_get_entries_by_level(): void
+    public function test_it_can_get_entries_by_level(): void
     {
         foreach ($this->getDates() as $date) {
             $this->entries = $this->getEntries($date);
@@ -80,8 +77,7 @@ class LogEntryCollectionTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_get_stats(): void
+    public function test_it_can_get_stats(): void
     {
         foreach ($this->getDates() as $date) {
             $this->entries = $this->getEntries($date);
@@ -94,8 +90,7 @@ class LogEntryCollectionTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_get_tree(): void
+    public function test_it_can_get_tree(): void
     {
         foreach ($this->getDates() as $date) {
             $this->entries = $this->getEntries($date);

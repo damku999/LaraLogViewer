@@ -31,8 +31,7 @@ class PublishCommandTest extends TestCase
      | -----------------------------------------------------------------
      */
 
-    /** @test */
-    public function it_can_publish_all(): void
+    public function test_it_can_publish_all(): void
     {
         $this->artisan('laravel-log-viewer:publish')
              ->assertExitCode(0);
@@ -42,8 +41,7 @@ class PublishCommandTest extends TestCase
         // TODO: Add views assertions
     }
 
-    /** @test */
-    public function it_can_publish_all_with_force(): void
+    public function test_it_can_publish_all_with_force(): void
     {
         $this->artisan('laravel-log-viewer:publish', ['--force'   => true])
              ->assertExitCode(0);
@@ -53,8 +51,7 @@ class PublishCommandTest extends TestCase
         // TODO: Add views assertions
     }
 
-    /** @test */
-    public function it_can_publish_only_config(): void
+    public function test_it_can_publish_only_config(): void
     {
         $this->artisan('laravel-log-viewer:publish', ['--tag' => 'config'])
              ->assertExitCode(0);
@@ -65,13 +62,12 @@ class PublishCommandTest extends TestCase
     }
 
     /**
-     * @test
-     *
      * @dataProvider  providePublishableTranslationsTags
      *
      * @param  string  $tag
      */
-    public function it_can_publish_only_translations(string $tag): void
+    #[\PHPUnit\Framework\Attributes\DataProvider('providePublishableTranslationsTags')]
+    public function test_it_can_publish_only_translations(string $tag): void
     {
         $this->artisan('laravel-log-viewer:publish', ['--tag' => $tag])
              ->assertExitCode(0);
@@ -81,7 +77,7 @@ class PublishCommandTest extends TestCase
         // TODO: Add views assertions
     }
 
-    public function providePublishableTranslationsTags(): array
+    public static function providePublishableTranslationsTags(): array
     {
         return [
             ['translations'],
@@ -182,7 +178,7 @@ class PublishCommandTest extends TestCase
      */
     private function getLocalizationFolder()
     {
-        return realpath(base_path().'/resources/lang/vendor/laravel-log-viewer');
+        return realpath($this->app['path.lang'].'/vendor/laravel-log-viewer');
     }
 
     /**

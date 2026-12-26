@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Webmonks\LaraLogViewer\Tests;
 
 use Webmonks\LaraLogViewer\Entities\Log;
-use Webmonks\LaraLogViewer\LogViewer;
+use Webmonks\LaraLogViewer\LaraLogViewer;
 
 /**
  * Class     LogViewerTest
@@ -31,7 +31,7 @@ class LogViewerTest extends TestCase
     {
         parent::setUp();
 
-        $this->logViewer = $this->app->make(Webmonks\LaraLogViewer\Contracts\LogViewer::class);
+        $this->logViewer = $this->app->make(\Webmonks\LaraLogViewer\Contracts\LaraLogViewer::class);
     }
 
     protected function tearDown(): void
@@ -46,40 +46,34 @@ class LogViewerTest extends TestCase
      | -----------------------------------------------------------------
      */
 
-    /** @test */
-    public function it_can_be_instantiated(): void
+    public function test_it_can_be_instantiated(): void
     {
-        static::assertInstanceOf(LogViewer::class,  $this->logViewer);
+        static::assertInstanceOf(LaraLogViewer::class,  $this->logViewer);
     }
 
-    /** @test */
-    public function it_can_be_instantiated_with_helper(): void
+    public function test_it_can_be_instantiated_with_helper(): void
     {
-        static::assertInstanceOf(LogViewer::class, log_viewer());
+        static::assertInstanceOf(LaraLogViewer::class, log_viewer());
     }
 
-    /** @test */
-    public function it_can_get_logs_count(): void
+    public function test_it_can_get_logs_count(): void
     {
         static::assertSame(2, $this->logViewer->count());
     }
 
-    /** @test */
-    public function it_can_get_entries_total(): void
+    public function test_it_can_get_entries_total(): void
     {
         static::assertSame(16, $this->logViewer->total());
     }
 
-    /** @test */
-    public function it_can_get_entries_total_by_level(): void
+    public function test_it_can_get_entries_total_by_level(): void
     {
         foreach (self::$logLevels as $level) {
             static::assertSame(2, $this->logViewer->total($level));
         }
     }
 
-    /** @test */
-    public function it_can_get_all_logs(): void
+    public function test_it_can_get_all_logs(): void
     {
         $logs = $this->logViewer->all();
 
@@ -97,8 +91,7 @@ class LogViewerTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_paginate_all_logs(): void
+    public function test_it_can_paginate_all_logs(): void
     {
         $logs = $this->logViewer->paginate();
 
@@ -109,8 +102,7 @@ class LogViewerTest extends TestCase
         static::assertSame(1, $logs->currentPage());
     }
 
-    /** @test */
-    public function it_can_get_log_entries(): void
+    public function test_it_can_get_log_entries(): void
     {
         $entries = $this->logViewer->entries($date = '2015-01-01');
 
@@ -119,8 +111,7 @@ class LogViewerTest extends TestCase
         static::assertLogEntries($date, $entries);
     }
 
-    /** @test */
-    public function it_can_get_log_entries_by_level(): void
+    public function test_it_can_get_log_entries_by_level(): void
     {
         $date = '2015-01-01';
 
@@ -133,8 +124,7 @@ class LogViewerTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_delete_a_log_file(): void
+    public function test_it_can_delete_a_log_file(): void
     {
         static::createDummyLog($date = date('Y-m-d'));
 
@@ -156,8 +146,7 @@ class LogViewerTest extends TestCase
         static::assertTrue($deleted, $message);
     }
 
-    /** @test */
-    public function it_can_get_log_dates(): void
+    public function test_it_can_get_log_dates(): void
     {
         $dates = $this->logViewer->dates();
 
@@ -165,8 +154,7 @@ class LogViewerTest extends TestCase
         static::assertDates($dates);
     }
 
-    /** @test */
-    public function it_can_get_log_files(): void
+    public function test_it_can_get_log_files(): void
     {
         $files = $this->logViewer->files();
 
@@ -176,8 +164,7 @@ class LogViewerTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_get_all_levels(): void
+    public function test_it_can_get_all_levels(): void
     {
         $levels = $this->logViewer->levels();
 
@@ -185,8 +172,7 @@ class LogViewerTest extends TestCase
         static::assertEquals(self::$logLevels, $levels);
     }
 
-    /** @test */
-    public function it_can_get_all_translated_levels(): void
+    public function test_it_can_get_all_translated_levels(): void
     {
         static::assertTranslatedLevels(
             $this->app->getLocale(),
@@ -208,8 +194,7 @@ class LogViewerTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_get_stats(): void
+    public function test_it_can_get_stats(): void
     {
         foreach ($this->logViewer->stats() as $date => $levels) {
             static::assertDate($date);
@@ -226,8 +211,7 @@ class LogViewerTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_get_tree(): void
+    public function test_it_can_get_tree(): void
     {
         $tree = $this->logViewer->tree();
 
@@ -250,8 +234,7 @@ class LogViewerTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_get_translated_menu(): void
+    public function test_it_can_get_translated_menu(): void
     {
         foreach (self::$locales as $locale) {
             $this->app->setLocale($locale);
@@ -277,8 +260,7 @@ class LogViewerTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_download_log_file(): void
+    public function test_it_can_download_log_file(): void
     {
         $download = $this->logViewer->download($date = '2015-01-01');
         $ext      = 'log';
@@ -297,20 +279,17 @@ class LogViewerTest extends TestCase
         static::assertGreaterThan(0, $file->getSize());
     }
 
-    /** @test */
-    public function it_can_check_is_not_empty(): void
+    public function test_it_can_check_is_not_empty(): void
     {
         static::assertFalse($this->logViewer->isEmpty());
     }
 
-    /** @test */
-    public function it_can_get_version(): void
+    public function test_it_can_get_version(): void
     {
-        static::assertEquals(LogViewer::VERSION, $this->logViewer->version());
+        static::assertEquals(LaraLogViewer::VERSION, $this->logViewer->version());
     }
 
-    /** @test */
-    public function it_can_set_custom_storage_path(): void
+    public function test_it_can_set_custom_storage_path(): void
     {
         $this->logViewer->setPath(storage_path('custom-path-logs'));
 
@@ -322,8 +301,7 @@ class LogViewerTest extends TestCase
         static::assertEquals('2015-01-03', head($dates));
     }
 
-    /** @test */
-    public function it_can_set_and_get_pattern(): void
+    public function test_it_can_set_and_get_pattern(): void
     {
         $prefix    = 'laravel-';
         $date      = '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]';

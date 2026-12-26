@@ -81,7 +81,7 @@ abstract class TestCase extends BaseTestCase
      */
     protected function getEnvironmentSetUp($app): void
     {
-        $app['path.storage'] = realpath(__DIR__.'/fixtures');
+        $app->useStoragePath(realpath(__DIR__.'/fixtures'));
 
         /** @var \Illuminate\Config\Repository $config */
         $config = $app['config'];

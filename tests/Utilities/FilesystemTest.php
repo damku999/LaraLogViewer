@@ -46,14 +46,12 @@ class FilesystemTest extends TestCase
      | -----------------------------------------------------------------
      */
 
-    /** @test */
-    public function it_can_be_instantiated(): void
+    public function test_it_can_be_instantiated(): void
     {
         static::assertInstanceOf(Filesystem::class, $this->filesystem);
     }
 
-    /** @test */
-    public function it_can_get_filesystem_instance(): void
+    public function test_it_can_get_filesystem_instance(): void
     {
         static::assertInstanceOf(
             \Illuminate\Filesystem\Filesystem::class,
@@ -61,14 +59,12 @@ class FilesystemTest extends TestCase
         );
     }
 
-    /** @test */
-    public function it_can_get_all_valid_log_files(): void
+    public function test_it_can_get_all_valid_log_files(): void
     {
         static::assertCount(2, $this->filesystem->logs());
     }
 
-    /** @test */
-    public function it_can_get_all_custom_log_files(): void
+    public function test_it_can_get_all_custom_log_files(): void
     {
         $files = $this->filesystem
             ->setPrefixPattern('laravel-cli-')
@@ -77,8 +73,7 @@ class FilesystemTest extends TestCase
         static::assertCount(1, $files);
     }
 
-    /** @test */
-    public function it_can_get_all_log_files(): void
+    public function test_it_can_get_all_log_files(): void
     {
         $files = $this->filesystem->all();
 
@@ -89,8 +84,7 @@ class FilesystemTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_read_file(): void
+    public function test_it_can_read_file(): void
     {
         $file = $this->filesystem->read($date = '2015-01-01');
 
@@ -98,8 +92,7 @@ class FilesystemTest extends TestCase
         static::assertStringStartsWith('['.$date, $file);
     }
 
-    /** @test */
-    public function it_can_delete_file(): void
+    public function test_it_can_delete_file(): void
     {
         static::createDummyLog($date = date('Y-m-d'));
 
@@ -121,8 +114,7 @@ class FilesystemTest extends TestCase
         static::assertTrue($deleted, $message);
     }
 
-    /** @test */
-    public function it_can_get_files(): void
+    public function test_it_can_get_files(): void
     {
         $files = $this->filesystem->logs();
 
@@ -133,8 +125,7 @@ class FilesystemTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_can_set_a_custom_path(): void
+    public function test_it_can_set_a_custom_path(): void
     {
         $this->filesystem->setPath(storage_path('custom-path-logs'));
 
@@ -148,24 +139,21 @@ class FilesystemTest extends TestCase
     }
 
 
-    /** @test */
-    public function it_can_get_file_path_by_date(): void
+    public function test_it_can_get_file_path_by_date(): void
     {
         static::assertFileExists(
             $this->filesystem->path('2015-01-01')
         );
     }
 
-    /** @test */
-    public function it_can_get_dates_from_log_files(): void
+    public function test_it_can_get_dates_from_log_files(): void
     {
         static::assertDates(
             $this->filesystem->dates()
         );
     }
 
-    /** @test */
-    public function it_can_get_dates_with_paths_from_log_files(): void
+    public function test_it_can_get_dates_with_paths_from_log_files(): void
     {
         foreach ($this->filesystem->dates(true) as $date => $path) {
             static::assertDate($date);
@@ -173,24 +161,21 @@ class FilesystemTest extends TestCase
         }
     }
 
-    /** @test */
-    public function it_must_throw_a_filesystem_exception_on_read(): void
+    public function test_it_must_throw_a_filesystem_exception_on_read(): void
     {
-        $this->expectException(Webmonks\LaraLogViewer\Exceptions\FilesystemException::class);
+        $this->expectException(\Webmonks\LaraLogViewer\Exceptions\FilesystemException::class);
 
         $this->filesystem->read('2222-11-11'); // Future FTW
     }
 
-    /** @test */
-    public function it_must_throw_a_filesystem_exception_on_delete(): void
+    public function test_it_must_throw_a_filesystem_exception_on_delete(): void
     {
-        $this->expectException(Webmonks\LaraLogViewer\Exceptions\FilesystemException::class);
+        $this->expectException(\Webmonks\LaraLogViewer\Exceptions\FilesystemException::class);
 
         $this->filesystem->delete('2222-11-11'); // Future FTW
     }
 
-    /** @test */
-    public function it_can_set_and_get_pattern(): void
+    public function test_it_can_set_and_get_pattern(): void
     {
         static::assertSame(
             'laravel-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].log',
