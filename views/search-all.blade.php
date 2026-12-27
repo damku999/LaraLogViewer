@@ -34,7 +34,7 @@
                 @forelse ($matches as $match)
                     <tr>
                         <td><a href="{{ route('laravel-log-viewer::logs.show', [$match['date']]) }}">{{ $match['date'] }}</a></td>
-                        <td>{{ $match['entry']->datetime->format('H:i:s') }}</td>
+                        <td>{{ $match['entry']->datetime->format(\Webmonks\LaraLogViewer\Entities\Log::timeFormat($match['date'])) }}</td>
                         <td>{{ $match['entry']->level }}</td>
                         <td style="word-break: break-word;">{{ $match['entry']->header }}</td>
                     </tr>

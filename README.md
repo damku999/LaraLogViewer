@@ -67,6 +67,14 @@ The viewer reads files named `laravel-YYYY-MM-DD.log`.
 LOG_CHANNEL=daily
 ```
 
+To show other files as well, publish the config file and list their names without `.log`:
+
+```php
+'files' => ['laravel', 'worker-*'],
+```
+
+The viewer reads whole files, so leave out a file that grows without a limit. `clear` deletes the listed files too, but `clear --days` leaves them alone.
+
 ### 3. Protect the page
 
 Outside `local`, the viewer shows a 403 page until you set at least one rule. These two ask for a sign-in with a listed email address, and then for the password. See Usage for the other rules.
@@ -175,6 +183,7 @@ php artisan laravel-log-viewer:link      # create a one-time link
 php artisan laravel-log-viewer:password  # hash a password
 php artisan laravel-log-viewer:check     # check that log files can be read
 php artisan laravel-log-viewer:clear     # delete all log files
+php artisan laravel-log-viewer:clear --days=30 --force   # delete files older than 30 days, without asking
 php artisan laravel-log-viewer:publish   # publish config and translations
 ```
 

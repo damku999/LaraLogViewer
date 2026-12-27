@@ -67,6 +67,31 @@ class ClearCommandTest extends TestCase
         static::assertEquals(0, $this->logViewer->count());
     }
 
+    public function test_it_can_delete_only_old_log_files(): void
+    {
+        foreach ([0, 7, 8, 40] as $days) {
+            static::createDummyLog(now()->subDays($days)->format('Y-m-d'), 'logs-to-clear');
+        }
+
+        $this->artisan('laravel-log-viewer:clear', ['--days' => 'abc', '--force' => true])->assertExitCode(1);
+        static::assertEquals(4, $this->logViewer->count());
+
+        $this->artisan('laravel-log-viewer:clear', ['--days' => 7])
+             ->expectsQuestion('This will delete the log files older than 7 days, Do you wish to continue?', false)
+             ->assertExitCode(0);
+        static::assertEquals(4, $this->logViewer->count());
+
+        $this->artisan('laravel-log-viewer:clear', ['--days' => 7, '--force' => true])
+             ->expectsOutput('2 log file(s) deleted.')
+             ->assertExitCode(0);
+        static::assertEquals(
+            [now()->format('Y-m-d'), now()->subDays(7)->format('Y-m-d')],
+            array_values($this->logViewer->dates())
+        );
+
+        $this->logViewer->clear();
+    }
+
     /* -----------------------------------------------------------------
      |  Other Methods
      | -----------------------------------------------------------------

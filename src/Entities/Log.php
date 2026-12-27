@@ -129,6 +129,16 @@ class Log implements Arrayable, Jsonable, JsonSerializable
     }
 
     /**
+     * The format for the time of an entry. A file without a date in its name can hold many days.
+     *
+     * @return string
+     */
+    public static function timeFormat($date)
+    {
+        return preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $date) ? 'H:i:s' : 'Y-m-d H:i:s';
+    }
+
+    /**
      * Get log entries.
      *
      * @param  string  $level

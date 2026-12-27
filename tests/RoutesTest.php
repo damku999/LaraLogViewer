@@ -268,6 +268,40 @@ class RoutesTest extends TestCase
         );
     }
 
+    public function test_it_can_show_files_without_a_date(): void
+    {
+        copy(storage_path('dummy.log'), $path = storage_path('logs/worker.log'));
+        copy(storage_path('dummy.log'), $hidden = storage_path('logs/private.log'));
+        $delete = function ($date) {
+            return $this->call('DELETE', route('laravel-log-viewer::logs.delete', compact('date')), [], [], [], ['HTTP_X-Requested-With' => 'XMLHttpRequest']);
+        };
+
+        try {
+            $show = route('laravel-log-viewer::logs.show', ['worker']);
+            $this->get(route('laravel-log-viewer::logs.list'))->assertDontSee($show, false);
+
+            $this->app['config']->set('laravel-log-viewer.files', ['work*', 'missing']);
+
+            foreach (['bootstrap-3', 'bootstrap-4'] as $theme) {
+                $this->app['config']->set('laravel-log-viewer.theme', $theme);
+                $this->get(route('laravel-log-viewer::logs.list'))->assertSuccessful()->assertSee($show, false);
+                static::assertMatchesRegularExpression('/\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\s*</', $this->get($show)->assertSuccessful()->getContent());
+            }
+
+            $this->get(route('laravel-log-viewer::dashboard'))->assertSuccessful();
+            $this->get(route('laravel-log-viewer::logs.download', ['worker']))->assertSuccessful();
+            static::assertCount(1, array_keys($this->app->make(\Webmonks\LaraLogViewer\Contracts\LaraLogViewer::class)->dates(), 'worker', true));
+
+            $delete('private');
+            static::assertFileExists($hidden, 'only listed files can be deleted');
+            $delete('worker')->assertExactJson(['result' => 'success']);
+            static::assertFileDoesNotExist($path);
+        } finally {
+            @unlink($path);
+            @unlink($hidden);
+        }
+    }
+
     public function test_it_can_delete_a_log(): void
     {
         static::createDummyLog(

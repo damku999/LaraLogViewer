@@ -199,7 +199,7 @@ class Filesystem implements FilesystemContract
      */
     public function logs()
     {
-        return $this->getFiles($this->getPattern());
+        return array_merge($this->getFiles($this->getPattern()), array_reverse(array_values($this->namedFiles())));
     }
 
     /**
@@ -211,8 +211,10 @@ class Filesystem implements FilesystemContract
      */
     public function dates($withPaths = false)
     {
-        $files = array_reverse($this->logs());
-        $dates = $this->extractDates($files);
+        $named = $this->namedFiles();
+        $dated = array_reverse($this->getFiles($this->getPattern()));
+        $files = array_merge(array_values($named), $dated);
+        $dates = array_merge(array_map('strval', array_keys($named)), $this->extractDates($dated));
 
         if ($withPaths) {
             $dates = array_combine($dates, $files); // [date => file]
@@ -306,6 +308,25 @@ class Filesystem implements FilesystemContract
     }
 
     /**
+     * Get the files listed in the "files" setting, by name without extension.
+     *
+     * @return array
+     */
+    private function namedFiles()
+    {
+        $dated = $this->getFiles($this->getPattern());
+        $files = [];
+
+        foreach ((array) config('laravel-log-viewer.files', []) as $name) {
+            foreach (array_diff($this->getFiles($name.$this->extension), $dated) as $path) {
+                $files[basename($path, $this->extension)] = $path;
+            }
+        }
+
+        return $files;
+    }
+
+    /**
      * Get the log file path.
      *
      * @param  string  $date
@@ -319,6 +340,12 @@ class Filesystem implements FilesystemContract
         $path = $this->storagePath.DIRECTORY_SEPARATOR.$this->prefixPattern.$date.$this->extension;
 
         if ( ! $this->filesystem->exists($path)) {
+            $named = $this->namedFiles();
+
+            if (isset($named[$date])) {
+                return $named[$date];
+            }
+
             throw FilesystemException::invalidPath($path);
         }
 

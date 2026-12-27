@@ -138,7 +138,7 @@
                                     </td>
                                     <td>
                                         <span class="badge badge-secondary">
-                                            {{ $entry->datetime->format('H:i:s') }}
+                                            {{ $entry->datetime->format($log::timeFormat($log->date)) }}
                                         </span>
                                     </td>
                                     <td>

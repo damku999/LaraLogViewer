@@ -144,7 +144,7 @@
                                     </td>
                                     <td>
                                         <span class="label label-default">
-                                            {{ $entry->datetime->format('H:i:s') }}
+                                            {{ $entry->datetime->format($log::timeFormat($log->date)) }}
                                         </span>
                                     </td>
                                     <td>

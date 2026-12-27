@@ -86,11 +86,12 @@ WEBMONKS_LARAVEL_LOG_VIEWER_MASK_FILES=true
     &#039;keys&#039;     =&gt; [&#039;password&#039;, &#039;token&#039;, &#039;secret&#039;, &#039;aadhaar&#039;],   // replaces the default list
     &#039;patterns&#039; =&gt; [&#039;/[\w.+-]+@[\w-]+\.[\w.]+/&#039;],                 // also hide email addresses
 ],</code></pre></div></details><details><summary>Search every log file</summary><p>Open the log list and use <strong>Search all logs</strong>, or link to it. An entry must contain all your words, in its message or stack trace. It shows the newest 500 results.</p><div class=code><button type=button class=copy>Copy</button><pre tabindex=0><code>https://your-app.test/laravel-log-viewer/logs/search?query=payment+timeout</code></pre></div></details><details><summary>Turn off deleting or downloading</summary><p>The button disappears and the route answers 403.</p><div class=code><button type=button class=copy>Copy</button><pre tabindex=0><code>WEBMONKS_LARAVEL_LOG_VIEWER_DELETE=false
-WEBMONKS_LARAVEL_LOG_VIEWER_DOWNLOAD=false</code></pre></div></details><details><summary>Artisan commands</summary><div class=code><button type=button class=copy>Copy</button><pre tabindex=0><code>php artisan laravel-log-viewer:stats     # entries per level and day
+WEBMONKS_LARAVEL_LOG_VIEWER_DOWNLOAD=false</code></pre></div></details><details><summary>Show files without a date</summary><p>List the names in the config file, without <code>.log</code>. Leave out a file that grows without a limit.</p><div class=code><button type=button class=copy>Copy</button><pre tabindex=0><code>&#039;files&#039; =&gt; [&#039;laravel&#039;, &#039;worker-*&#039;],</code></pre></div></details><details><summary>Artisan commands</summary><div class=code><button type=button class=copy>Copy</button><pre tabindex=0><code>php artisan laravel-log-viewer:stats     # entries per level and day
 php artisan laravel-log-viewer:link      # create a one-time link
 php artisan laravel-log-viewer:password  # hash a password
 php artisan laravel-log-viewer:check     # check that log files can be read
 php artisan laravel-log-viewer:clear     # delete all log files
+php artisan laravel-log-viewer:clear --days=30 --force   # delete files older than 30 days, without asking
 php artisan laravel-log-viewer:publish   # publish config and translations</code></pre></div></details><details><summary>Change the URL, theme or page size</summary><p>Publish the config first, then edit the matching keys.</p><div class=code><button type=button class=copy>Copy</button><pre tabindex=0><code>// config/laravel-log-viewer.php
 &#039;theme&#039;    =&gt; &#039;bootstrap-4&#039;,          // or &#039;bootstrap-3&#039;
 &#039;per-page&#039; =&gt; 30,

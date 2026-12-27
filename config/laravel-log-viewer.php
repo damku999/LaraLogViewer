@@ -22,6 +22,10 @@ return [
         'extension' => Filesystem::PATTERN_EXTENSION, // '.log'
     ],
 
+    // Other files to show, by name without extension. "*" matches anything: ['laravel', 'worker-*'].
+    // The viewer reads whole files, so leave out files that grow without a limit.
+    'files'         => [],
+
     /* -----------------------------------------------------------------
      |  Locale
      | -----------------------------------------------------------------
