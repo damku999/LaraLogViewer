@@ -241,7 +241,7 @@ class Filesystem implements FilesystemContract
             throw new FilesystemException($e->getMessage());
         }
 
-        return $log;
+        return config('laravel-log-viewer.mask.when-reading', true) ? Masker::mask($log) : $log;
     }
 
     /**

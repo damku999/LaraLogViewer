@@ -58,6 +58,53 @@ return [
     ],
 
     /* -----------------------------------------------------------------
+     |  Security
+     | -----------------------------------------------------------------
+     |  Every rule you set must pass.
+     */
+
+    'security'      => [
+        // Email addresses that may see the logs. They must sign in to your app.
+        'users'     => env('WEBMONKS_LARAVEL_LOG_VIEWER_USERS'),
+
+        // Ask for this password. Plain, or a hash from: php artisan laravel-log-viewer:password
+        'password'  => env('WEBMONKS_LARAVEL_LOG_VIEWER_PASSWORD'),
+
+        // Open only with a one-time link from: php artisan laravel-log-viewer:link
+        'link-only' => env('WEBMONKS_LARAVEL_LOG_VIEWER_LINK_ONLY', false),
+
+        // How long the password or link keeps the viewer open.
+        'minutes'   => env('WEBMONKS_LARAVEL_LOG_VIEWER_MINUTES', 30),
+    ],
+
+    /* -----------------------------------------------------------------
+     |  Hide secrets
+     | -----------------------------------------------------------------
+     |  Private keys, bearer tokens, JWTs, common API keys, passwords in URLs
+     |  and card numbers are always included.
+     */
+
+    'mask'          => [
+        // On the pages and in downloads. The log file itself does not change.
+        'when-reading' => env('WEBMONKS_LARAVEL_LOG_VIEWER_MASK', true),
+
+        // Before a line is saved by the "single" and "daily" channels. The value is gone for good.
+        'when-writing' => env('WEBMONKS_LARAVEL_LOG_VIEWER_MASK_FILES', false),
+
+        // Hide the value that follows a name ending in one of these.
+        'keys'         => [
+            'password', 'password_confirmation', 'passwd', 'pwd', 'passphrase', 'secret', 'token',
+            'api_key', 'api-key', 'apikey', 'app_key', 'access_key', 'private_key', 'encryption_key',
+            'authorization', 'cookie', 'card_number', 'cvv', 'cvc', 'otp',
+        ],
+
+        // Your own regular expressions. The whole match is hidden.
+        'patterns'     => [
+            // '/[\w.+-]+@[\w-]+\.[\w.]+/', // email addresses
+        ],
+    ],
+
+    /* -----------------------------------------------------------------
      |  Log entries per page
      | -----------------------------------------------------------------
      |  This defines how many logs & entries are displayed per page.

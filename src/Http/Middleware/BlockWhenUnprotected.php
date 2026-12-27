@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace Webmonks\LaraLogViewer\Http\Middleware;
 
 use Closure;
+use Webmonks\LaraLogViewer\Utilities\Access;
 
 /**
  * Logs often hold private data, so outside local development the viewer
- * stays closed until the project sets its own route middleware.
+ * stays closed until the project sets a password, allowed users, one-time
+ * links or its own route middleware.
  */
 class BlockWhenUnprotected
 {
@@ -17,9 +19,9 @@ class BlockWhenUnprotected
         $middleware = array_filter((array) config('laravel-log-viewer.route.attributes.middleware'));
 
         abort_if(
-            ! $middleware && ! app()->environment('local'),
+            ! $middleware && ! Access::hasRules() && ! app()->environment('local'),
             403,
-            'Set WEBMONKS_LARAVEL_LOG_VIEWER_MIDDLEWARE to open the log viewer.'
+            'Set a password, allowed users or route middleware to open the log viewer.'
         );
 
         return $next($request);

@@ -1,6 +1,6 @@
 # Laravel Log Viewer
 
-Browse, filter, search, download and delete your Laravel log files from the browser.
+Browse, search and download your Laravel log files in the browser, with secrets hidden and access under your control.
 
 [![Version](https://img.shields.io/packagist/v/webmonks/laravel-log-viewer.svg?style=flat-square)](https://packagist.org/packages/webmonks/laravel-log-viewer)
 [![Downloads](https://img.shields.io/packagist/dt/webmonks/laravel-log-viewer.svg?style=flat-square)](https://packagist.org/packages/webmonks/laravel-log-viewer)
@@ -28,7 +28,9 @@ The original supports one Laravel version per release and stopped at Laravel 11.
 | | ARCANEDEV/LogViewer | This package |
 |---|---|---|
 | Laravel versions | One per release, up to 11 | 8 to 13 in one release |
-| Page left without middleware | Open to everyone | Closed outside `local` until you set it |
+| Page left without middleware | Open to everyone | Closed outside `local` until you protect it |
+| Who can open it | Your own middleware | Your own middleware, a list of users, a master password and one-time links |
+| Passwords, tokens and keys in logs | Shown as they are | Hidden on the pages and in downloads, and in the files if you turn it on |
 | Search | One day at a time, message only | Also every day at once, including stack traces |
 | Turn off deleting or downloading | No setting | One setting for each |
 | Bootstrap 5 theme | Yes | No, Bootstrap 3 and 4 only |
@@ -53,10 +55,8 @@ Package PHP requirement: `^7.3|^8.0`. The full test suite passes on every versio
 
 ### 1. Install
 
-There is no tagged release yet, so ask for `dev-main`. Laravel 9 and newer also need `webmonks/support` 1.1 or newer.
-
 ```bash
-composer require webmonks/laravel-log-viewer:dev-main
+composer require webmonks/laravel-log-viewer
 ```
 
 ### 2. Write one log file per day
@@ -69,10 +69,11 @@ LOG_CHANNEL=daily
 
 ### 3. Protect the page
 
-Outside `local`, the viewer shows a 403 page until this is set. `auth` lets in every signed-in user, so add your own admin middleware if you need one.
+Outside `local`, the viewer shows a 403 page until you set at least one rule. These two ask for a sign-in with a listed email address, and then for the password. See Usage for the other rules.
 
 ```env
-WEBMONKS_LARAVEL_LOG_VIEWER_MIDDLEWARE=web,auth
+WEBMONKS_LARAVEL_LOG_VIEWER_USERS=admin@example.com
+WEBMONKS_LARAVEL_LOG_VIEWER_PASSWORD='your master password'
 ```
 
 ### 4. Open the viewer
@@ -82,6 +83,65 @@ https://your-app.test/laravel-log-viewer
 ```
 
 ## Usage
+
+<details>
+<summary><strong>Choose who can open the logs</strong></summary>
+
+Every rule you set must pass. Listed users sign in to your app first. Make sure users cannot change their email address without confirming it.
+
+```env
+# only these signed-in users
+WEBMONKS_LARAVEL_LOG_VIEWER_USERS=admin@example.com,dev@example.com
+
+# ask for a password again after this many minutes
+WEBMONKS_LARAVEL_LOG_VIEWER_PASSWORD='your master password'
+WEBMONKS_LARAVEL_LOG_VIEWER_MINUTES=30
+
+# or use your own middleware
+WEBMONKS_LARAVEL_LOG_VIEWER_MIDDLEWARE=web,auth,can:view-logs
+```
+
+</details>
+
+<details>
+<summary><strong>Store the password as a hash</strong></summary>
+
+The command asks for a password and prints the line for your `.env` file. Keep the single quotes. Five wrong tries block an address for a minute, and a new password closes open sessions.
+
+```bash
+php artisan laravel-log-viewer:password
+```
+
+</details>
+
+<details>
+<summary><strong>Open the logs with a one-time link</strong></summary>
+
+Set `WEBMONKS_LARAVEL_LOG_VIEWER_LINK_ONLY=true`, then create a link on the server. It works once. A preview in a chat or mail app does not use it up. The command line and the website must share a cache store, so do not use `array`.
+
+```bash
+php artisan laravel-log-viewer:link --minutes=15
+```
+
+</details>
+
+<details>
+<summary><strong>Hide secrets</strong></summary>
+
+Pages and downloads hide passwords, tokens, cookies, API keys, private keys and card numbers. The first setting also hides them before the `single` and `daily` channels write a line, and the original value is then gone for good. Old log files do not change. To change the lists, publish the config and edit these two keys, but keep the other `mask` keys. Text without a clear name or format, such as "my password is blue", cannot be found.
+
+```php
+# .env
+WEBMONKS_LARAVEL_LOG_VIEWER_MASK_FILES=true
+
+// config/laravel-log-viewer.php
+'mask' => [
+    'keys'     => ['password', 'token', 'secret', 'aadhaar'],   // replaces the default list
+    'patterns' => ['/[\w.+-]+@[\w-]+\.[\w.]+/'],                 // also hide email addresses
+],
+```
+
+</details>
 
 <details>
 <summary><strong>Search every log file</strong></summary>
@@ -111,6 +171,8 @@ WEBMONKS_LARAVEL_LOG_VIEWER_DOWNLOAD=false
 
 ```bash
 php artisan laravel-log-viewer:stats     # entries per level and day
+php artisan laravel-log-viewer:link      # create a one-time link
+php artisan laravel-log-viewer:password  # hash a password
 php artisan laravel-log-viewer:check     # check that log files can be read
 php artisan laravel-log-viewer:clear     # delete all log files
 php artisan laravel-log-viewer:publish   # publish config and translations
@@ -134,6 +196,7 @@ Publish the config first, then edit the matching keys.
 
 ## Good to know
 
+- If you use `config:cache` or `route:cache`, run it again after you change these settings.
 - The page loads Bootstrap, Font Awesome, jQuery, Chart.js and Google Fonts from public CDNs, so it needs internet access.
 - More detail: [configuration](_docs/2.Configuration.md) and [FAQ](_docs/4.FAQ.md).
 

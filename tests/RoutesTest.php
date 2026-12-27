@@ -257,13 +257,15 @@ class RoutesTest extends TestCase
         $response = $this->get(route('laravel-log-viewer::logs.download', [$date]));
         $response->assertSuccessful();
 
-        /** @var  \Symfony\Component\HttpFoundation\BinaryFileResponse  $base */
-        $base = $response->baseResponse;
+        static::assertStringContainsString("laravel-$date.log", $response->headers->get('Content-Disposition'));
+        static::assertStringEqualsFile($this->getLogPath($date), $response->streamedContent());
+
+        $this->app['config']->set('laravel-log-viewer.mask.when-reading', false);
 
         static::assertInstanceOf(
-            \Symfony\Component\HttpFoundation\BinaryFileResponse::class, $base
+            \Symfony\Component\HttpFoundation\BinaryFileResponse::class,
+            $this->get(route('laravel-log-viewer::logs.download', [$date]))->baseResponse
         );
-        static::assertEquals("laravel-$date.log", $base->getFile()->getFilename());
     }
 
     public function test_it_can_delete_a_log(): void

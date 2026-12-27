@@ -210,7 +210,7 @@ class LaraLogViewerController extends Controller
      *
      * @param  string  $date
      *
-     * @return \Symfony\Component\HttpFoundation\BinaryFileResponse
+     * @return \Symfony\Component\HttpFoundation\Response
      */
     public function download($date)
     {

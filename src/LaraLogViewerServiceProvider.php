@@ -46,7 +46,31 @@ class LaraLogViewerServiceProvider extends PackageServiceProvider
             Commands\StatsCommand::class,
             Commands\CheckCommand::class,
             Commands\ClearCommand::class,
+            Commands\LinkCommand::class,
+            Commands\PasswordCommand::class,
         ]);
+    }
+
+    /**
+     * Hide secrets in everything the file channels write.
+     */
+    private function maskLogFiles(): void
+    {
+        $config = $this->app['config'];
+
+        if ( ! $config->get('laravel-log-viewer.mask.when-writing')) {
+            return;
+        }
+
+        foreach ((array) $config->get('logging.channels') as $name => $channel) {
+            if (in_array($channel['driver'] ?? null, ['single', 'daily'], true)) {
+                $tap = (array) ($channel['tap'] ?? []);
+
+                if ( ! in_array(Logging\MaskSecrets::class, $tap, true)) {
+                    $config->set("logging.channels.{$name}.tap", array_merge($tap, [Logging\MaskSecrets::class]));
+                }
+            }
+        }
     }
 
     /**
@@ -54,6 +78,7 @@ class LaraLogViewerServiceProvider extends PackageServiceProvider
      */
     public function boot(): void
     {
+        $this->maskLogFiles();
         $this->loadTranslations();
         $this->loadViews();
 

@@ -205,7 +205,7 @@ class LaraLogViewer implements LaraLogViewerContract
      * @param string|null $filename
      * @param array $headers
      *
-     * @return \Symfony\Component\HttpFoundation\BinaryFileResponse
+     * @return \Symfony\Component\HttpFoundation\Response
      */
     public function download($date, $filename = null, $headers = [])
     {
@@ -215,6 +215,14 @@ class LaraLogViewer implements LaraLogViewerContract
                 config('laravel-log-viewer.download.prefix', 'laravel-'),
                 config('laravel-log-viewer.download.extension', 'log')
             );
+        }
+
+        if (config('laravel-log-viewer.mask.when-reading', true)) {
+            $log = $this->filesystem->read($date);
+
+            return response()->streamDownload(function () use ($log) {
+                echo $log;
+            }, $filename, $headers + ['Content-Type' => 'text/plain']);
         }
 
         $path = $this->filesystem->path($date);

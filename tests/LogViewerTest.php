@@ -262,6 +262,8 @@ class LogViewerTest extends TestCase
 
     public function test_it_can_download_log_file(): void
     {
+        $this->app['config']->set('laravel-log-viewer.mask.when-reading', false);
+
         $download = $this->logViewer->download($date = '2015-01-01');
         $ext      = 'log';
         $file     = $download->getFile();
