@@ -81,6 +81,8 @@ abstract class TestCase extends BaseTestCase
      */
     protected function getEnvironmentSetUp($app): void
     {
+        $app['env'] = 'local'; // the viewer is closed elsewhere until middleware is set
+
         $app->useStoragePath(realpath(__DIR__.'/fixtures'));
 
         /** @var \Illuminate\Config\Repository $config */

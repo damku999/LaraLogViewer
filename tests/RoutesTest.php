@@ -27,6 +27,19 @@ class RoutesTest extends TestCase
         );
     }
 
+    public function test_it_is_closed_outside_local_until_middleware_is_set(): void
+    {
+        $this->app['env'] = 'production';
+
+        $this->get(route('laravel-log-viewer::dashboard'))->assertStatus(403);
+        $this->get(route('laravel-log-viewer::logs.download', ['2015-01-01']))->assertStatus(403);
+        $this->delete(route('laravel-log-viewer::logs.delete'), ['date' => '2015-01-01'])->assertStatus(403);
+
+        $this->app['config']->set('laravel-log-viewer.route.attributes.middleware', ['web']);
+
+        $this->get(route('laravel-log-viewer::dashboard'))->assertSuccessful();
+    }
+
     public function test_it_can_see_logs_page(): void
     {
         $response = $this->get(route('laravel-log-viewer::logs.list'));

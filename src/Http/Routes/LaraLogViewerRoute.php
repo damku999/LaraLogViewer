@@ -5,6 +5,7 @@ declare (strict_types = 1);
 namespace Webmonks\LaraLogViewer\Http\Routes;
 
 use Webmonks\LaraLogViewer\Http\Controllers\LaraLogViewerController;
+use Webmonks\LaraLogViewer\Http\Middleware\BlockWhenUnprotected;
 use Webmonks\Support\Routing\RouteRegistrar;
 
 /**
@@ -25,6 +26,7 @@ class LaraLogViewerRoute extends RouteRegistrar
     public function map(): void
     {
         $attributes = (array) config('laravel-log-viewer.route.attributes');
+        $attributes['middleware'] = array_merge([BlockWhenUnprotected::class], (array) ($attributes['middleware'] ?? []));
 
         $this->group($attributes, function () {
             $this->name('laravel-log-viewer::')->group(function () {

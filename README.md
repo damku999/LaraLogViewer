@@ -53,7 +53,7 @@ LOG_CHANNEL=daily
 
 ### 3. Protect the page
 
-**Do this before you deploy.** Without it, anyone can open, download and delete your logs. `auth` lets in every signed-in user, so add your own admin middleware if you need one.
+Outside `local`, the viewer shows a 403 page until this is set. `auth` lets in every signed-in user, so add your own admin middleware if you need one.
 
 ```env
 WEBMONKS_LARAVEL_LOG_VIEWER_MIDDLEWARE=web,auth
