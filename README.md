@@ -4,6 +4,7 @@ Browse, filter, search, download and delete your Laravel log files from the brow
 
 [![Version](https://img.shields.io/packagist/v/webmonks/laravel-log-viewer.svg?style=flat-square)](https://packagist.org/packages/webmonks/laravel-log-viewer)
 [![Downloads](https://img.shields.io/packagist/dt/webmonks/laravel-log-viewer.svg?style=flat-square)](https://packagist.org/packages/webmonks/laravel-log-viewer)
+[![Stars](https://img.shields.io/github/stars/damku999/LaraLogViewer?style=flat-square&label=stars)](https://github.com/damku999/LaraLogViewer)
 ![Laravel](https://img.shields.io/badge/Laravel-8%20to%2013-ff2d20?style=flat-square)
 ![PHP](https://img.shields.io/badge/PHP-%5E7.3%7C%5E8.0-777bb4?style=flat-square)
 
