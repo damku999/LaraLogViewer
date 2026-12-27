@@ -34,6 +34,9 @@ class LaraLogViewerController extends Controller
      */
     protected $logViewer;
 
+    /** Stop here, so that a common word cannot fill the memory. */
+    const MAX_SEARCH_RESULTS = 500;
+
     /** @var int */
     protected $perPage = 30;
 
@@ -167,6 +170,42 @@ class LaraLogViewerController extends Controller
     }
 
     /**
+     * Search the message and stack trace of every log file, newest day first.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     *
+     * @return \Illuminate\View\View|\Illuminate\Http\RedirectResponse
+     */
+    public function searchAll(Request $request)
+    {
+        $query = trim((string) $request->input('query'));
+
+        if ($query === '') {
+            return redirect()->route('laravel-log-viewer::logs.list');
+        }
+
+        $words = preg_split('/\s+/', Str::lower($query));
+        $matches = [];
+
+        foreach ($this->logViewer->dates() as $date) {
+            foreach ($this->logViewer->entries($date) as $entry) {
+                if (Str::containsAll(Str::lower($entry->header."\n".$entry->stack), $words)) {
+                    $matches[] = compact('date', 'entry');
+                }
+
+                if (count($matches) > static::MAX_SEARCH_RESULTS) {
+                    break 2;
+                }
+            }
+        }
+
+        $limited = count($matches) > static::MAX_SEARCH_RESULTS;
+        $matches = $this->paginate(array_slice($matches, 0, static::MAX_SEARCH_RESULTS), $request);
+
+        return view('laravel-log-viewer::search-all', compact('query', 'matches', 'limited'));
+    }
+
+    /**
      * Download the log
      *
      * @param  string  $date
@@ -175,6 +214,8 @@ class LaraLogViewerController extends Controller
      */
     public function download($date)
     {
+        abort_unless(config('laravel-log-viewer.allow.download', true), 403);
+
         return $this->logViewer->download($date);
     }
 
@@ -187,6 +228,7 @@ class LaraLogViewerController extends Controller
      */
     public function delete(Request $request)
     {
+        abort_unless(config('laravel-log-viewer.allow.delete', true), 403);
         abort_unless($request->ajax(), 405, 'Method Not Allowed');
 
         $date = $request->input('date');

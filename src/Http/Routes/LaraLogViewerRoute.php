@@ -50,6 +50,10 @@ class LaraLogViewerRoute extends RouteRegistrar
             $this->delete('delete', [LaraLogViewerController::class, 'delete'])
                 ->name('delete'); // laravel-log-viewer::logs.delete
 
+            // Must stay above the {date} routes.
+            $this->get('search', [LaraLogViewerController::class, 'searchAll'])
+                 ->name('search-all'); // laravel-log-viewer::logs.search-all
+
             $this->prefix('{date}')->group(function () {
                 $this->get('/', [LaraLogViewerController::class, 'show'])
                     ->name('show'); // laravel-log-viewer::logs.show

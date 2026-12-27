@@ -5,6 +5,8 @@
 @section('content')
     <h1 class="page-header">@lang('Logs')</h1>
 
+    @include('laravel-log-viewer::_search-all')
+
     {{ $rows->render() }}
 
     <div class="table-responsive">
@@ -45,12 +47,16 @@
                             <a href="{{ route('laravel-log-viewer::logs.show', [$date]) }}" class="btn btn-xs btn-info">
                                 <i class="fa fa-search"></i>
                             </a>
+                            @if (config('laravel-log-viewer.allow.download', true))
                             <a href="{{ route('laravel-log-viewer::logs.download', [$date]) }}" class="btn btn-xs btn-success">
                                 <i class="fa fa-download"></i>
                             </a>
+                            @endif
+                            @if (config('laravel-log-viewer.allow.delete', true))
                             <a href="#delete-log-modal" class="btn btn-xs btn-danger" data-log-date="{{ $date }}">
                                 <i class="fa fa-trash-o"></i>
                             </a>
+                            @endif
                         </td>
                     </tr>
                 @empty

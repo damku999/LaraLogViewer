@@ -101,6 +101,68 @@ class RoutesTest extends TestCase
         static::assertCount(1, $entries);
     }
 
+    public function test_it_can_search_all_logs(): void
+    {
+        foreach (['bootstrap-3', 'bootstrap-4'] as $theme) {
+            $this->app['config']->set('laravel-log-viewer.theme', $theme);
+
+            $response = $this->get(route('laravel-log-viewer::logs.search-all', ['query' => 'error  THIS']));
+            $response->assertSuccessful();
+
+            $days = collect($response->getOriginalContent()->getData()['matches']->items())->pluck('date')->unique();
+            static::assertGreaterThan(1, $days->count());
+            static::assertSame($days->sortDesc()->values()->all(), $days->values()->all());
+
+            $this->get(route('laravel-log-viewer::logs.search-all', ['query' => 'no-such-entry']))
+                 ->assertSuccessful()
+                 ->assertSee('No log entry contains all of these words.');
+
+            $this->get(route('laravel-log-viewer::logs.list'))->assertSee('Search all logs');
+        }
+
+        $this->get(route('laravel-log-viewer::logs.search-all'))->assertRedirect(route('laravel-log-viewer::logs.list'));
+    }
+
+    public function test_delete_and_download_can_be_turned_off(): void
+    {
+        $download = route('laravel-log-viewer::logs.download', ['2015-01-01']);
+
+        foreach (['bootstrap-3', 'bootstrap-4'] as $theme) {
+            $this->app['config']->set('laravel-log-viewer.theme', $theme);
+
+            foreach ([route('laravel-log-viewer::logs.list'), route('laravel-log-viewer::logs.show', ['2015-01-01'])] as $page) {
+                $this->app['config']->set('laravel-log-viewer.allow', ['download' => true, 'delete' => true]);
+                $this->get($page)->assertSee($download, false)->assertSee('href="#delete-log-modal"', false);
+
+                $this->app['config']->set('laravel-log-viewer.allow', ['download' => false, 'delete' => false]);
+                $this->get($page)->assertDontSee($download, false)->assertDontSee('href="#delete-log-modal"', false);
+            }
+        }
+
+        $this->get($download)->assertStatus(403);
+        $this->delete(route('laravel-log-viewer::logs.delete'), ['date' => '2015-01-01'], ['X-Requested-With' => 'XMLHttpRequest'])->assertStatus(403);
+        static::assertFileExists(__DIR__.'/fixtures/logs/laravel-2015-01-01.log');
+    }
+
+    public function test_search_words_are_escaped(): void
+    {
+        $query = '"><script>alert(1)</script>';
+
+        foreach (['bootstrap-3', 'bootstrap-4'] as $theme) {
+            $this->app['config']->set('laravel-log-viewer.theme', $theme);
+
+            $this->get(route('laravel-log-viewer::logs.search-all', compact('query')))->assertDontSee($query, false);
+            $this->get(route('laravel-log-viewer::logs.search', ['2015-01-01', 'all', 'query' => $query]))->assertDontSee($query, false);
+        }
+    }
+
+    public function test_searching_all_logs_is_closed_until_middleware_is_set(): void
+    {
+        $this->app['env'] = 'production';
+
+        $this->get(route('laravel-log-viewer::logs.search-all', ['query' => 'error']))->assertStatus(403);
+    }
+
     public function test_it_can_search_using_shuffled_query(): void
     {
         $date     = '2015-01-01';

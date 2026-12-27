@@ -41,12 +41,16 @@
                 <div class="card-header">
                     @lang('Log info') :
                     <div class="group-btns pull-right">
+                        @if (config('laravel-log-viewer.allow.download', true))
                         <a href="{{ route('laravel-log-viewer::logs.download', [$log->date]) }}" class="btn btn-sm btn-success">
                             <i class="fa fa-download"></i> @lang('Download')
                         </a>
+                        @endif
+                        @if (config('laravel-log-viewer.allow.delete', true))
                         <a href="#delete-log-modal" class="btn btn-sm btn-danger" data-toggle="modal">
                             <i class="fa fa-trash-o"></i> @lang('Delete')
                         </a>
+                        @endif
                     </div>
                 </div>
                 <div class="table-responsive">

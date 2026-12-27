@@ -21,6 +21,21 @@ Browse, filter, search, download and delete your Laravel log files from the brow
 
 </details>
 
+## Why this package
+
+The original supports one Laravel version per release and stopped at Laravel 11. We maintain many projects on different Laravel versions, so we needed one package that installs on all of them and is safe if someone forgets to protect it.
+
+| | ARCANEDEV/LogViewer | This package |
+|---|---|---|
+| Laravel versions | One per release, up to 11 | 8 to 13 in one release |
+| Page left without middleware | Open to everyone | Closed outside `local` until you set it |
+| Search | One day at a time, message only | Also every day at once, including stack traces |
+| Turn off deleting or downloading | No setting | One setting for each |
+| Bootstrap 5 theme | Yes | No, Bootstrap 3 and 4 only |
+| Community | Large, over 2,000 GitHub stars | Small |
+
+If you use Laravel 11 or older and want the Bootstrap 5 theme, the original is a good choice.
+
 ## Versions
 
 | Laravel | PHP that Laravel supports | This package |
@@ -69,6 +84,29 @@ https://your-app.test/laravel-log-viewer
 ## Usage
 
 <details>
+<summary><strong>Search every log file</strong></summary>
+
+Open the log list and use **Search all logs**, or link to it. An entry must contain all your words, in its message or stack trace. It shows the newest 500 results.
+
+```text
+https://your-app.test/laravel-log-viewer/logs/search?query=payment+timeout
+```
+
+</details>
+
+<details>
+<summary><strong>Turn off deleting or downloading</strong></summary>
+
+The button disappears and the route answers 403.
+
+```env
+WEBMONKS_LARAVEL_LOG_VIEWER_DELETE=false
+WEBMONKS_LARAVEL_LOG_VIEWER_DOWNLOAD=false
+```
+
+</details>
+
+<details>
 <summary><strong>Artisan commands</strong></summary>
 
 ```bash
@@ -99,13 +137,17 @@ Publish the config first, then edit the matching keys.
 - The page loads Bootstrap, Font Awesome, jQuery, Chart.js and Google Fonts from public CDNs, so it needs internet access.
 - More detail: [configuration](_docs/2.Configuration.md) and [FAQ](_docs/4.FAQ.md).
 
+## Credits
+
+Based on [LogViewer](https://github.com/ARCANEDEV/LogViewer) by ARCANEDEV (MIT). Most of the code is theirs. WebMonks maintains this version and added the points in the table above.
+
 ## About WebMonks Technologies
 
 <a href="https://webmonks.in"><img src="docs/webmonks-technologies.png" alt="WebMonks Technologies" height="48"></a>
 
 [WebMonks Technologies](https://webmonks.in) has built web apps, mobile apps and SaaS products since 2015, from Ahmedabad, India. Need help with a Laravel project? [Get in touch](https://webmonks.in) or email [info@webmonks.in](mailto:info@webmonks.in).
 
-Our other Laravel packages: [Exception Email](https://github.com/damku999/excptionemail), [Exception Notifier](https://github.com/damku999/exception-notifier), [Laravel Odoo](https://github.com/damku999/laravelodoo), [Webmonks Support](https://github.com/damku999/support), [Laravel 2FA](https://github.com/webmonks-technologies/laravel-2fa), [Laravel API Modules](https://github.com/damku999/laravel-api-modules).
+Our other Laravel packages: [Exception Email](https://github.com/damku999/excptionemail), [Exception Notifier](https://github.com/damku999/exception-notifier), [Laravel Odoo](https://github.com/damku999/laravelodoo), [Webmonks Support](https://github.com/damku999/support), [Laravel 2FA](https://github.com/webmonks-technologies/laravel-2fa), [Laravel API Modules](https://github.com/damku999/laravel-api-modules), [India Toolkit](https://github.com/webmonks-technologies/india-toolkit), [Laravel Document Numbers](https://github.com/webmonks-technologies/laravel-document-numbers), [Laravel Activity Log](https://github.com/webmonks-technologies/laravel-activitylog), [Laravel Encrypted API Logs](https://github.com/webmonks-technologies/laravel-encrypted-api-logs).
 
 ## License
 

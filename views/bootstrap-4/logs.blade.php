@@ -7,6 +7,8 @@
         <h1>@lang('Logs')</h1>
     </div>
 
+    @include('laravel-log-viewer::_search-all')
+
     <div class="table-responsive">
         <table class="table table-sm table-hover">
             <thead>
@@ -45,12 +47,16 @@
                             <a href="{{ route('laravel-log-viewer::logs.show', [$date]) }}" class="btn btn-sm btn-info">
                                 <i class="fa fa-search"></i>
                             </a>
+                            @if (config('laravel-log-viewer.allow.download', true))
                             <a href="{{ route('laravel-log-viewer::logs.download', [$date]) }}" class="btn btn-sm btn-success">
                                 <i class="fa fa-download"></i>
                             </a>
+                            @endif
+                            @if (config('laravel-log-viewer.allow.delete', true))
                             <a href="#delete-log-modal" class="btn btn-sm btn-danger" data-log-date="{{ $date }}">
                                 <i class="fa fa-trash-o"></i>
                             </a>
+                            @endif
                         </td>
                     </tr>
                 @empty

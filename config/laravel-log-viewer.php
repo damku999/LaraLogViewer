@@ -66,6 +66,17 @@ return [
     'per-page'      => 30,
 
     /* -----------------------------------------------------------------
+     |  Allowed actions
+     | -----------------------------------------------------------------
+     |  Set one to false to hide its button and block its route.
+     */
+
+    'allow'         => [
+        'download' => env('WEBMONKS_LARAVEL_LOG_VIEWER_DOWNLOAD', true),
+        'delete'   => env('WEBMONKS_LARAVEL_LOG_VIEWER_DELETE', true),
+    ],
+
+    /* -----------------------------------------------------------------
      |  Download settings
      | -----------------------------------------------------------------
      */
